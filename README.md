@@ -17,7 +17,7 @@
 | **Solana Actions Discovery (`/actions.json`)** | https://blinkcheck-api-814530091538.us-west1.run.app/actions.json |
 | **Live Solana Action v2.2 Endpoint (BONK)** | https://blinkcheck-api-814530091538.us-west1.run.app/api/actions/check/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 |
 | **Shareable `dial.to` Blink Link (BONK)** | https://dial.to/?action=solana-action:https%3A%2F%2Fblinkcheck-api-814530091538.us-west1.run.app%2Fapi%2Factions%2Fcheck%2FDezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 |
-| **1080p Narrated Live Browser Demo Video** | [`docs/blinkcheck_demo_1080p.mp4`](docs/blinkcheck_demo_1080p.mp4) (also embedded directly in the web app showcase) |
+| **1080p Narrated Live Browser Demo Video** | [`docs/blinkcheck_demo_1080p.mp4`](docs/blinkcheck_demo_1080p.mp4) ([Direct Pages Stream](https://jesseforex42-a11y.github.io/blinkcheck/blinkcheck_demo_1080p.mp4)) |
 | **Automated Test Suite (`node --test`)** | **22 / 22 PASS** (Nutrition Engine, BiDi Sanitizer, CoinGecko SWR Cache, Solana Actions v2.2 & Live Devnet Smoke) |
 
 ---
