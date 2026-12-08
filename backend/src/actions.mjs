@@ -61,7 +61,7 @@ export function createActionsHandlers({ coingecko, rpcUrl = DEFAULT_SOLANA_RPC_U
     const label = buildNutritionLabel(resolved.pool, { usdAmount });
     const mint = label.token.mint || stripBidi(mintOrPool, 64);
     const title = `BlinkCheck: ${label.token.symbol} — Grade ${label.grade} (${label.trafficLight})`;
-    const description = `${label.headline} ${label.stressTest.summary} ${COINGECKO_ATTRIBUTION}`;
+    const description = `${label.headline} ${label.stressTest.summary} Data powered by CoinGecko API.`;
 
     return {
       status: 200,

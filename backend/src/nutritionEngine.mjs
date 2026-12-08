@@ -333,6 +333,8 @@ function gradeToTrafficLight(grade) {
 function buildHeadline(symbol, grade, pool, stress) {
   const cleanSymbol = stripBidi(symbol || "This token", 24) || "This token";
   const depth = formatUsd(pool.reserveUsd);
+  const drawdown = pool.priceChange24hPct <= -25 ? `down ${pool.priceChange24hPct.toFixed(1)}% in 24h` : "";
+
   if (grade === "A") {
     return `${cleanSymbol} looks solid for everyday buyers: deep ${depth} cash backing and healthy two-way trading.`;
   }
@@ -340,12 +342,18 @@ function buildHeadline(symbol, grade, pool, stress) {
     return `${cleanSymbol} passes key safety checks with ${depth} in pool cash, though bigger trades still move the price.`;
   }
   if (grade === "C") {
-    return `${cleanSymbol} is usable in small amounts, but ${depth} cash backing means a $5,000 sell could drop it ~${stress.whaleDropPct}%.`;
+    if (drawdown) {
+      return `Caution on ${cleanSymbol}: ${drawdown} with a ${depth} pool — a single $5,000 whale sell can drop price ~${stress.whaleDropPct}%.`;
+    }
+    return `Caution on ${cleanSymbol}: moderate ${depth} pool — a single $5,000 whale sell can move price ~${stress.whaleDropPct}%.`;
   }
   if (grade === "D") {
-    return `Be careful with ${cleanSymbol}: thin ${depth} backing or risky trading signals make sudden price drops very likely.`;
+    if (pool.priceChange24hPct <= -40) {
+      return `High risk on ${cleanSymbol}: thin ${depth} pool and steep ${pool.priceChange24hPct.toFixed(1)}% 24h drop — a $5,000 sell could drop it ~${stress.whaleDropPct}%.`;
+    }
+    return `High risk on ${cleanSymbol}: shallow ${depth} cash backing means a single $5,000 sell could drop the price ~${stress.whaleDropPct}%.`;
   }
-  return `High danger on ${cleanSymbol}: ${depth} backing and red-flag market signals mean you risk losing most of your money on exit.`;
+  return `High danger on ${cleanSymbol}: ${depth} backing${drawdown ? ` and ${drawdown}` : ""} with red-flag signals — you risk losing most of your money on exit.`;
 }
 
 /**
@@ -391,20 +399,20 @@ export function buildNutritionLabel(rawPool, options = {}) {
   ];
 
   let score = nutritionFacts.reduce((sum, row) => sum + (LABEL_POINTS[row.label] ?? 0), 0);
+  const stress = simulateStressTest(pool.reserveUsd, usdAmount, 5000);
 
-  // Critical safety caps so dangerous edge cases never slip through with a high grade
-  if (pool.reserveUsd < 2_000) {
+  // Hard Consumer Safety Caps: never label a crashing, whale-fragile, or micro-liquidity coin GREEN/SAFE
+  if (pool.reserveUsd < 2_000 || (pool.sells24h === 0 && pool.buys24h >= 5)) {
     score = Math.min(score, 25);
-  } else if (pool.reserveUsd < 10_000) {
-    score = Math.min(score, 45);
   }
-  if (pool.sells24h === 0 && pool.buys24h >= 5) {
-    score = Math.min(score, 25);
+  if (pool.reserveUsd < 20_000 || pool.priceChange24hPct <= -40 || stress.whaleDropPct >= 40) {
+    score = Math.min(score, 44);
+  } else if (pool.reserveUsd < 50_000 || pool.priceChange24hPct <= -25 || stress.whaleDropPct >= 20) {
+    score = Math.min(score, 64);
   }
 
   const grade = scoreToGrade(score);
   const trafficLight = gradeToTrafficLight(grade);
-  const stress = simulateStressTest(pool.reserveUsd, usdAmount, 5000);
   const headline = buildHeadline(pool.symbol, grade, pool, stress);
 
   return {

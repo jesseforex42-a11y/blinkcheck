@@ -74,7 +74,8 @@ describe("Solana Actions / Blinks spec compliance", () => {
     assert.equal(json.type, "action");
     assert.ok(json.icon.startsWith("http"));
     assert.match(json.title, /^BlinkCheck: .+ — Grade [A-F] \((GREEN|YELLOW|RED)\)$/);
-    assert.match(json.description, /Data powered by CoinGecko API/);
+    assert.match(json.description, /Data powered by CoinGecko API\.$/);
+    assert.ok(!/https?:\/\//.test(json.description));
     assert.equal(json.label, "Attest Safety Check on Devnet");
     assert.ok(Array.isArray(json.links?.actions));
     assert.equal(json.links.actions.length, 2);

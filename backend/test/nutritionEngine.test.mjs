@@ -180,4 +180,48 @@ describe("nutritionEngine & sanitization", () => {
     assert.equal(authRow.label, "Warning");
     assert.match(authRow.explanation, /bot|wash/i);
   });
+
+  it("caps a $13.5K / -73.9% crashing coin to RED (D or F) regardless of volume or trader count", () => {
+    const qbtc = buildNutritionLabel(
+      {
+        symbol: "QBTC",
+        reserveUsd: 13_500,
+        fdvUsd: 60_000,
+        volume24hUsd: 250_000,
+        priceChange24hPct: -73.9,
+        buys24h: 1200,
+        sells24h: 1100,
+        uniqueTraders24h: 800,
+        poolCreatedAt: new Date(NOW_MS - 60 * 86_400_000).toISOString()
+      },
+      { nowMs: NOW_MS }
+    );
+    assert.equal(qbtc.trafficLight, "RED");
+    assert.ok(["D", "F"].includes(qbtc.grade));
+    assert.ok(qbtc.score <= 44);
+    assert.match(qbtc.headline, /High risk|High danger/i);
+  });
+
+  it("never labels a $44.4K / -32.6% coin GREEN (must be YELLOW C or RED)", () => {
+    const blip = buildNutritionLabel(
+      {
+        symbol: "Blip",
+        reserveUsd: 44_400,
+        fdvUsd: 220_000,
+        volume24hUsd: 550_000,
+        priceChange24hPct: -32.6,
+        buys24h: 4500,
+        sells24h: 4000,
+        uniqueTraders24h: 2800,
+        poolCreatedAt: new Date(NOW_MS - 2 * 86_400_000).toISOString()
+      },
+      { nowMs: NOW_MS }
+    );
+    assert.notEqual(blip.trafficLight, "GREEN");
+    assert.ok(!["A", "B"].includes(blip.grade));
+    assert.equal(blip.trafficLight, "YELLOW");
+    assert.equal(blip.grade, "C");
+    assert.ok(blip.score <= 64);
+    assert.match(blip.headline, /Caution/i);
+  });
 });
