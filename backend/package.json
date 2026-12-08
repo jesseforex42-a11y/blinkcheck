@@ -1,0 +1,15 @@
+{
+  "name": "blinkcheck-backend",
+  "version": "1.0.0",
+  "description": "BlinkCheck — Plain-English Token Nutrition Label & Solana Actions (Blinks) Backend",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}
