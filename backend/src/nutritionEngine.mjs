@@ -2,7 +2,7 @@ import { formatUsd, stripBidi, toFiniteNumber } from "./sanitize.mjs";
 
 const LABEL_POINTS = {
   Strong: 20,
-  Thin: 13,
+  Thin: 11,
   Warning: 6,
   Danger: 0
 };
