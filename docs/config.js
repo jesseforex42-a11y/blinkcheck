@@ -23,7 +23,7 @@
     MAX_USD_AMOUNT: 5000,
     WHALE_SELL_USD: 5000,
     DISCOVER_LIMIT: 6,
-    BACKEND_TEST_SUMMARY: "20/20",
+    BACKEND_TEST_SUMMARY: "22/22",
     COINGECKO_URL: "https://www.coingecko.com",
     COINGECKO_ATTRIBUTION: "Data powered by CoinGecko API"
   });

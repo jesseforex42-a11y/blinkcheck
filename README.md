@@ -49,7 +49,7 @@ Every day, thousands of everyday Solana users see a trending memecoin or long-ta
 1. **Plain-English Nutrition Facts (A–F Grade):** Translates 5 on-chain risk dimensions (`Backing Pool Depth`, `Valuation vs Cash Backing`, `24h Volatility`, `Buyer vs Seller Balance`, `Pool Age & Activity`) into plain English with hard consumer safety caps (e.g., thin pools under `$50K` with sharp drawdowns or extreme spikes are capped at `C` / `D` / `F` so retail users are never misled by a `GREEN` badge).
 2. **`$100` AMM Stress Simulator (`x · y = k`):** Drag from `$10` to `$5,000` to see exact entry slippage in dollars AND what happens to your `$100` position if one `$5,000` whale dumps into the pool.
 3. **Shareable PNG Safety Card:** Generates a crisp, self-contained client-side PNG safety label so users can warn friends in Telegram/Discord/X replies in one click.
-4. **Native Solana Blink (Actions Spec v2.2):** Every checked token automatically exposes a live `GET` + `POST` Solana Action URL compatible with `dial.to` and Solana wallets, building a real base64 **SPL Memo v2** Devnet transaction recording `BLINKCHECK|<symbol>|<grade>|<score>|LIQ:$<k>|...`.
+4. **Native Solana Blink (Actions Spec v2.2):** Every checked token automatically exposes a live `GET` + `POST` Solana Action URL compatible with `dial.to` and Solana wallets, building a real base64 **SPL Memo v2** Devnet transaction recording `BlinkCheck|<symbol>|GRADE:<grade>|LIQ:$<k>|CG`.
 
 ---
 
