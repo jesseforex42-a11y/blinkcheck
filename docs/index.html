@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF9F6">
+  <title>BlinkCheck — Plain-English Token Nutrition Labels for Solana</title>
+  <meta name="description" content="Read the safety label before you buy any Solana token. Instant A–F Token Nutrition Labels, $100 AMM stress test simulator, and verifiable Solana Blinks powered by CoinGecko API.">
+
+  <!-- Inline SVG Favicon (Zero favicon.ico 404) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111827'/%3E%3Cpath d='M32 13L49 20.5V33.2C49 43.4 41.9 50.6 32 54C22.1 50.6 15 43.4 15 33.2V20.5L32 13Z' fill='none' stroke='%23FAF9F6' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24.5 33.5L29.6 38.6L40.5 27.2' fill='none' stroke='%2310B981' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Editorial Luxury & Precision Sans Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Subtle Fixed Paper Grain Texture -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="ambient-wash" aria-hidden="true"></div>
+
+  <!-- Floating Fluid Island Navigation -->
+  <header class="island-header" role="banner">
+    <nav class="island-nav" aria-label="Primary navigation">
+      <a class="brand-lockup" href="#top" aria-label="BlinkCheck home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L19 6.2V11.8C19 16.4 16 19.8 12 21.2C8 19.8 5 16.4 5 11.8V6.2L12 3Z"></path>
+            <path d="M8.8 12.2L11.1 14.5L15.6 9.8" stroke="#059669" stroke-width="2"></path>
+          </svg>
+        </span>
+        <span class="brand-name">BlinkCheck</span>
+      </a>
+
+      <div class="nav-links" role="list">
+        <a class="nav-link" href="#discover-section">Live Coins</a>
+        <a class="nav-link" href="#label-section">Nutrition Label</a>
+        <a class="nav-link" href="#stress-section">$100 Simulator</a>
+        <a class="nav-link" href="#blink-section">Solana Blink</a>
+      </div>
+
+      <a class="nav-status-pill" href="#telemetry-section" id="nav-status-pill" title="Live Solana Devnet &amp; CoinGecko API status">
+        <span class="status-dot" id="nav-status-dot" aria-hidden="true"></span>
+        <span class="status-text" id="nav-status-text">Live API</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top" class="page-shell">
+    <!-- Hero Section -->
+    <section class="hero-section reveal-on-load" aria-labelledby="hero-heading">
+      <div class="eyebrow-badge">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>SOLANA CONSUMER SAFETY &middot; PLAIN-ENGLISH CHECKS</span>
+      </div>
+
+      <h1 id="hero-heading" class="hero-title">
+        Read the nutrition label<br>
+        <em>before</em> you buy a Solana coin.
+      </h1>
+
+      <p class="hero-subtitle">
+        No cryptic charts or wallet jargon. Search any Solana token to get an instant
+        <strong>A&ndash;F safety grade</strong>, plain-English risk breakdown, and a live
+        <strong>$100 stress test</strong> before you risk a dollar.
+      </p>
+
+      <!-- Double-Bezel Search Capsule -->
+      <div class="search-shell">
+        <div class="search-core">
+          <form id="search-form" class="search-form" autocomplete="off" role="search">
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20L16.2 16.2"></path>
+              </svg>
+            </span>
+
+            <label for="token-search-input" class="sr-only">Search any Solana token name, symbol, or mint address</label>
+            <input
+              id="token-search-input"
+              class="search-input"
+              type="search"
+              placeholder="Search SOL, BONK, JUP, or paste any Solana mint address…"
+              aria-autocomplete="list"
+              aria-controls="search-results-dropdown"
+              aria-expanded="false"
+            >
+
+            <button type="submit" class="cta-pill cta-pill--dark search-submit-btn" id="search-submit-btn">
+              <span>Check Coin</span>
+              <span class="cta-icon-bubble" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7"></path>
+                  <path d="M9 7H17V15"></path>
+                </svg>
+              </span>
+            </button>
+          </form>
+
+          <!-- Search Results Popover -->
+          <div id="search-results-dropdown" class="search-dropdown" role="listbox" hidden></div>
+        </div>
+      </div>
+
+      <!-- Beginner Quick-Try Chips -->
+      <div class="quick-try-row" aria-label="Popular tokens to test">
+        <span class="quick-try-label">Try checking:</span>
+        <button type="button" class="quick-chip" data-query="SOL">SOL</button>
+        <button type="button" class="quick-chip" data-query="BONK">BONK</button>
+        <button type="button" class="quick-chip" data-query="JUP">JUP</button>
+        <button type="button" class="quick-chip" data-query="WIF">WIF</button>
+        <button type="button" class="quick-chip" data-query="USDC">USDC</button>
+      </div>
+    </section>
+
+    <!-- Live Discover Strip (6 Live Pre-Loaded Solana Token Cards) -->
+    <section id="discover-section" class="discover-section" aria-labelledby="discover-heading">
+      <div class="section-header-row">
+        <div>
+          <p class="section-kicker">LIVE ON SOLANA RIGHT NOW</p>
+          <h2 id="discover-heading" class="section-title">Tap any coin to inspect its safety label</h2>
+        </div>
+        <div class="discover-legend" aria-label="Traffic light legend">
+          <span class="legend-item"><span class="legend-dot legend-dot--green"></span>Safe</span>
+          <span class="legend-item"><span class="legend-dot legend-dot--yellow"></span>Caution</span>
+          <span class="legend-item"><span class="legend-dot legend-dot--red"></span>High Risk</span>
+        </div>
+      </div>
+
+      <div id="discover-grid" class="discover-grid" role="list" aria-live="polite">
+        <!-- Populated immediately from GET /api/discover?limit=6 -->
+        <div class="discover-skeleton" aria-hidden="true"></div>
+        <div class="discover-skeleton" aria-hidden="true"></div>
+        <div class="discover-skeleton" aria-hidden="true"></div>
+        <div class="discover-skeleton" aria-hidden="true"></div>
+        <div class="discover-skeleton" aria-hidden="true"></div>
+        <div class="discover-skeleton" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Main Editorial Bento Workspace -->
+    <section id="label-section" class="workspace-grid" aria-label="Token Nutrition Label and Risk Tools">
+      <!-- LEFT COLUMN (7 cols): FDA-Inspired Token Nutrition Label -->
+      <article class="bezel-shell label-column" aria-labelledby="label-token-title">
+        <div class="bezel-core label-card" id="nutrition-label-card">
+          <!-- FDA Editorial Masthead -->
+          <div class="fda-masthead">
+            <div class="fda-masthead-top">
+              <div>
+                <span class="fda-eyebrow">TOKEN NUTRITION FACTS</span>
+                <p class="fda-sub-note" id="label-pair-meta">Live pool snapshot &middot; Solana DEX</p>
+              </div>
+              <span class="verdict-pill verdict-pill--green" id="label-verdict-pill">
+                <span class="verdict-pill-dot" aria-hidden="true"></span>
+                <span id="label-verdict-text">LOADING…</span>
+              </span>
+            </div>
+            <div class="fda-heavy-rule" aria-hidden="true"></div>
+          </div>
+
+          <!-- Token Identity & Giant Grade Medallion -->
+          <div class="label-hero-row">
+            <div class="label-token-identity">
+              <div class="token-avatar-frame" id="label-token-avatar-wrap">
+                <img id="label-token-avatar" class="token-avatar-img" alt="" width="56" height="56" loading="eager">
+                <span id="label-token-monogram" class="token-monogram" hidden>BC</span>
+              </div>
+              <div class="label-token-copy">
+                <div class="label-title-line">
+                  <h2 id="label-token-title" class="label-token-name">Loading token…</h2>
+                  <span id="label-token-symbol" class="label-token-symbol">---</span>
+                </div>
+                <div class="label-meta-chips">
+                  <button type="button" class="mint-copy-chip" id="copy-mint-btn" title="Copy Solana mint address">
+                    <span id="label-mint-short">Loading…</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                      <path d="M5 15H4C2.9 15 2 14.1 2 13V4C2 2.9 2.9 2 4 2H13C14.1 2 15 2.9 15 4V5"></path>
+                    </svg>
+                  </button>
+                  <span class="dex-chip" id="label-dex-chip">Solana Pool</span>
+                </div>
+                <div class="label-price-line">
+                  <span class="label-price-value tabular" id="label-price-usd">$0.00</span>
+                  <span class="label-price-delta tabular" id="label-price-delta">0.00% (24h)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Monumental Grade Medallion -->
+            <div class="grade-medallion grade-medallion--green" id="grade-medallion" aria-label="Safety Grade">
+              <span class="grade-caption">GRADE</span>
+              <span class="grade-letter" id="grade-letter">—</span>
+              <span class="grade-score tabular" id="grade-score">-- / 100</span>
+            </div>
+          </div>
+
+          <!-- Plain-English Headline Verdict -->
+          <div class="verdict-callout verdict-callout--green" id="verdict-callout">
+            <p class="verdict-headline" id="verdict-headline">
+              Checking pool depth, trading authenticity, and buyer-seller balance…
+            </p>
+          </div>
+
+          <!-- 24h Price Trend Sparkline (Retina HTML5 Canvas) -->
+          <div class="sparkline-panel">
+            <div class="sparkline-header">
+              <div>
+                <span class="sparkline-title">24-Hour Price Rhythm</span>
+                <span class="sparkline-hover-readout tabular" id="sparkline-hover-readout">Hover or tap line to inspect hourly price</span>
+              </div>
+              <div class="sparkline-stats tabular">
+                <span class="spark-stat">Low <strong id="spark-low">—</strong></span>
+                <span class="spark-stat">High <strong id="spark-high">—</strong></span>
+              </div>
+            </div>
+            <div class="sparkline-canvas-wrap" id="sparkline-canvas-wrap">
+              <canvas id="sparkline-canvas" class="sparkline-canvas" aria-label="24-hour token price trend chart"></canvas>
+              <p id="sparkline-empty" class="sparkline-empty" hidden>Not enough hourly candles yet for this brand-new pool.</p>
+            </div>
+          </div>
+
+          <div class="fda-mid-rule" aria-hidden="true"></div>
+
+          <!-- 5 Plain-English Nutrition Facts Rows -->
+          <div class="facts-header-row">
+            <span class="facts-col-title">Safety Ingredients (5 Checks)</span>
+            <span class="facts-col-note">Tap any row for beginner help</span>
+          </div>
+
+          <div id="nutrition-facts-list" class="nutrition-facts-list">
+            <!-- Dynamically rendered 5 rows -->
+          </div>
+
+          <div class="fda-thin-rule" aria-hidden="true"></div>
+
+          <!-- Nutrition Label Footer & PNG Share CTA -->
+          <div class="label-footer-bar">
+            <div class="label-footer-meta">
+              <span class="cg-inline-badge">Data powered by CoinGecko API</span>
+              <span class="label-cache-note" id="label-source-note">Live market check</span>
+            </div>
+            <div class="label-footer-actions">
+              <button type="button" class="cta-pill cta-pill--ghost" id="copy-summary-btn">
+                <span>Copy Summary</span>
+              </button>
+              <button type="button" class="cta-pill cta-pill--dark" id="download-png-btn">
+                <span>Download Safety Card (PNG)</span>
+                <span class="cta-icon-bubble" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 4V15"></path>
+                    <path d="M7.5 11L12 15.5L16.5 11"></path>
+                    <path d="M5 19H19"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- RIGHT COLUMN (5 cols): Stress Simulator + Live Solana Blink Card -->
+      <div class="tools-column">
+        <!-- Card 1: "If You Put In $X Today" AMM Stress Simulator -->
+        <section id="stress-section" class="bezel-shell" aria-labelledby="stress-heading">
+          <div class="bezel-core stress-card">
+            <div class="card-kicker-row">
+              <span class="card-kicker">AMM STRESS SIMULATOR</span>
+              <span class="card-pill-subtle tabular" id="stress-pool-cash">Pool Cash: —</span>
+            </div>
+
+            <div class="stress-headline-row">
+              <h2 id="stress-heading" class="stress-title">If you put in</h2>
+              <span class="stress-amount-display tabular" id="stress-amount-display">$100</span>
+              <span class="stress-title-suffix">today</span>
+            </div>
+
+            <p class="stress-subtitle">
+              Drag to see how much you lose immediately to pool spread — and what happens if one <strong>$5,000</strong> whale exits.
+            </p>
+
+            <!-- Range Slider -->
+            <div class="slider-block">
+              <div class="slider-labels tabular">
+                <span>$10</span>
+                <span>$1,000</span>
+                <span>$2,500</span>
+                <span>$5,000</span>
+              </div>
+              <label for="stress-slider" class="sr-only">Investment amount in US dollars</label>
+              <input
+                type="range"
+                id="stress-slider"
+                class="stress-slider"
+                min="10"
+                max="5000"
+                step="10"
+                value="100"
+              >
+              <div class="preset-row" role="group" aria-label="Quick investment presets">
+                <button type="button" class="preset-pill" data-usd="25">$25</button>
+                <button type="button" class="preset-pill is-active" data-usd="100">$100</button>
+                <button type="button" class="preset-pill" data-usd="500">$500</button>
+                <button type="button" class="preset-pill" data-usd="1000">$1,000</button>
+                <button type="button" class="preset-pill" data-usd="5000">$5,000</button>
+              </div>
+            </div>
+
+            <!-- Two-Metric Impact Tiles -->
+            <div class="impact-grid">
+              <div class="impact-tile" id="slippage-tile">
+                <span class="impact-label">Instant Buy Cost</span>
+                <div class="impact-primary tabular" id="slippage-loss-usd">$0.00</div>
+                <div class="impact-badge tabular" id="slippage-pct">~0.00% slippage</div>
+                <p class="impact-note" id="slippage-note">Immediate spread cost on entry.</p>
+              </div>
+
+              <div class="impact-tile" id="whale-tile">
+                <span class="impact-label">If 1 $5K Whale Sells</span>
+                <div class="impact-primary tabular" id="whale-drop-pct">-0.0%</div>
+                <div class="impact-badge tabular" id="whale-remaining-usd">~$100 left</div>
+                <p class="impact-note" id="whale-note">Estimated value after one $5K exit.</p>
+              </div>
+            </div>
+
+            <div class="stress-summary-box">
+              <p id="stress-summary-text" class="stress-summary-text">
+                Simulating your trade against live pool liquidity…
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: Live Solana Blink Preview & Devnet Attestation -->
+        <section id="blink-section" class="bezel-shell" aria-labelledby="blink-heading">
+          <div class="bezel-core blink-card">
+            <div class="card-kicker-row">
+              <span class="card-kicker">LIVE SOLANA BLINK PREVIEW</span>
+              <span class="card-pill-subtle">Actions Spec v2.2</span>
+            </div>
+
+            <h2 id="blink-heading" class="blink-section-title">Share or attest this check anywhere on X &amp; Solana</h2>
+            <p class="blink-section-subtitle">
+              Anyone with a Solana wallet can run this exact check inside a Blink card and record an on-chain Memo receipt on Devnet.
+            </p>
+
+            <!-- Authentic Rendered Solana Blink Preview Frame -->
+            <div class="blink-preview-frame" id="blink-preview-frame">
+              <div class="blink-preview-top">
+                <div class="blink-icon-box">
+                  <img id="blink-action-icon" class="blink-icon-img" alt="" width="44" height="44">
+                  <span id="blink-icon-fallback" class="blink-icon-fallback" hidden>BC</span>
+                </div>
+                <div class="blink-domain-meta">
+                  <span class="blink-domain-pill">blinkcheck-api &middot; solana devnet</span>
+                  <h3 id="blink-action-title" class="blink-action-title">Loading Solana Blink…</h3>
+                </div>
+              </div>
+
+              <p id="blink-action-desc" class="blink-action-desc">
+                Fetching live Solana Actions metadata from /api/actions/check…
+              </p>
+
+              <!-- Primary Attestation Button -->
+              <button type="button" class="cta-pill cta-pill--emerald blink-attest-btn" id="attest-devnet-btn">
+                <span id="attest-btn-label">Attest Safety Check on Solana Devnet</span>
+                <span class="cta-icon-bubble cta-icon-bubble--light" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12H19"></path>
+                    <path d="M13 6L19 12L13 18"></path>
+                  </svg>
+                </span>
+              </button>
+
+              <!-- Secondary Parameterized Blink Action -->
+              <div class="blink-custom-row">
+                <label for="blink-custom-usd" class="sr-only">Custom buy amount in USD for Blink attestation</label>
+                <div class="blink-input-wrap">
+                  <span class="blink-input-prefix" aria-hidden="true">$</span>
+                  <input id="blink-custom-usd" class="blink-custom-input tabular" type="number" min="1" max="1000000" value="100" inputmode="numeric">
+                </div>
+                <button type="button" class="blink-secondary-btn" id="attest-custom-btn">
+                  Run Custom $ Check
+                </button>
+              </div>
+
+              <!-- Wallet / Attestation Live Feedback Box -->
+              <div id="blink-wallet-feedback" class="blink-feedback" role="status" aria-live="polite" hidden></div>
+            </div>
+
+            <!-- Copyable dial.to Action URL & Spec Inspector -->
+            <div class="blink-url-block">
+              <div class="blink-url-label-row">
+                <span class="blink-url-label">Shareable <code>dial.to</code> Blink Link</span>
+                <a id="dial-to-open-link" class="dial-open-link" href="https://dial.to" target="_blank" rel="noopener noreferrer">
+                  Open on dial.to &#8599;
+                </a>
+              </div>
+              <div class="blink-url-row">
+                <input id="dial-to-url-input" class="blink-url-input" type="text" readonly aria-label="Shareable dial.to Action URL" value="">
+                <button type="button" class="copy-url-btn" id="copy-dial-url-btn">Copy</button>
+              </div>
+            </div>
+
+            <details class="blink-json-details">
+              <summary class="blink-json-summary">Inspect live Solana Actions JSON payload</summary>
+              <pre id="blink-raw-json" class="blink-raw-json">Loading…</pre>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Live Judge Telemetry Strip -->
+    <section id="telemetry-section" class="telemetry-section" aria-labelledby="telemetry-heading">
+      <div class="bezel-shell">
+        <div class="bezel-core telemetry-card">
+          <div class="telemetry-header">
+            <div class="telemetry-title-group">
+              <span class="status-dot status-dot--live" id="telemetry-dot" aria-hidden="true"></span>
+              <h2 id="telemetry-heading" class="telemetry-title">Live Verification Telemetry</h2>
+            </div>
+            <span class="telemetry-endpoint-tag" id="telemetry-service-tag">/api/judge-trace</span>
+          </div>
+
+          <div class="telemetry-grid tabular">
+            <div class="telemetry-metric">
+              <span class="telemetry-label">CoinGecko Latency</span>
+              <strong class="telemetry-value" id="tel-latency">— ms</strong>
+              <span class="telemetry-sub" id="tel-cg-mode">geckoterminal-public</span>
+            </div>
+            <div class="telemetry-metric">
+              <span class="telemetry-label">SWR Cache Hit Rate</span>
+              <strong class="telemetry-value" id="tel-cache-rate">—%</strong>
+              <span class="telemetry-sub" id="tel-cache-ttl">45s TTL</span>
+            </div>
+            <div class="telemetry-metric">
+              <span class="telemetry-label">Solana Devnet Slot</span>
+              <strong class="telemetry-value" id="tel-devnet-slot">—</strong>
+              <span class="telemetry-sub" id="tel-devnet-latency">RPC probe</span>
+            </div>
+            <div class="telemetry-metric">
+              <span class="telemetry-label">Actions Spec</span>
+              <strong class="telemetry-value" id="tel-actions-ver">v2.2</strong>
+              <span class="telemetry-sub" id="tel-chain-id">Solana Devnet</span>
+            </div>
+            <div class="telemetry-metric">
+              <span class="telemetry-label">Backend Test Suite</span>
+              <strong class="telemetry-value" id="tel-tests">20 / 20</strong>
+              <span class="telemetry-sub">Deterministic checks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Attribution Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <strong class="footer-brand">BlinkCheck</strong>
+        <p class="footer-disclaimer">
+          Plain-English consumer safety checks for Solana tokens. Educational tool only — not financial advice.
+        </p>
+      </div>
+      <div class="footer-attribution-col">
+        <a class="coingecko-footer-link" href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">
+          <span class="cg-dot" aria-hidden="true"></span>
+          <span>Data powered by CoinGecko API</span>
+        </a>
+        <span class="footer-meta">Built for the Long Tail Solana Hackathon &middot; Consumer Apps</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Region -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
